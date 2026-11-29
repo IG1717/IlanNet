@@ -1,7 +1,7 @@
 # IlanNet
 
 ## About 
-A simple Neural Network written from scratch using C. 
+A simple neural network written from scratch using C. 
 
 The network can currently learn XOR, a classic milestone in machine learning.
 
