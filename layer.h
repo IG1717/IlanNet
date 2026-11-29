@@ -51,3 +51,19 @@ void output_layer_delta(layer_t *layer, const float *target);
  * \param next_layer - pointer to the layer after the current layer
  */
 void hidden_layer_delta(layer_t *curr_layer, const layer_t *next_layer);
+
+/**
+ * Function to calculate the gradients of a layer
+ *
+ * \param layer - pointer to the layer to calculate for
+ * \param input - pointer to the input which is run through the layer
+ */
+void layer_grads(layer_t *layer, const float *input);
+
+/**
+ * Function to update the weights and biases of a layer
+ *
+ * \param layer - pointer to the layer to update
+ * \param learning_rate - learning rate of the network
+ */
+void update_layer(layer_t *layer, float learning_rate);

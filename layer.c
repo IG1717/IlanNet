@@ -93,6 +93,27 @@ void hidden_layer_delta(layer_t *curr_layer, const layer_t *next_layer) {
   }
 }
 
+void layer_grads(layer_t *layer, const float *input) {
+  for (int i = 0; i < layer->n_out; i++) {
+    layer->grad_b[i] = layer->delta[i]; // bias gradients equal the delta
+    for (int j = 0; j < layer->n_in; j++) {
+      layer->grad_W[i * layer->n_in + j] = layer->delta[i] * input[j];
+    }
+  }
+}
+
+void update_layer(layer_t *layer, float learning_rate) {
+  // Update weights
+  for (int i = 0; i < layer->n_in * layer->n_out; i++) {
+    layer->W[i] -= learning_rate * layer->grad_W[i]; // Reverse of gradient to make smaller
+  }
+
+  // Update biases
+  for (int i = 0; i < layer->n_out; i++) {
+    layer->b[i] -= learning_rate * layer->grad_b[i];
+  }
+}
+
 void free_layer(layer_t *layer) {
   free(layer->W);
   free(layer->b);

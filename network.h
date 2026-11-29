@@ -36,3 +36,5 @@ void free_network(network_t *network);
  * \param learning_rate - learning rate of the networks
  */
 void train(network_t *net, float *inputs, float *targets, int n_examples, int epochs, float learning_rate);
+
+void forward_pass(network_t *net, float *input);

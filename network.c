@@ -43,6 +43,17 @@ void backward_pass(network_t *net, float *input, float *target) {
     } else {
       hidden_layer_delta(curr_layer, &net->layers[i + 1]);
     }
+    if (i == 0) {
+      layer_grads(curr_layer, input);
+    } else {
+      layer_grads(curr_layer, net->layers[i - 1].a);
+    }
+  }
+}
+
+void update(network_t *net, float learning_rate) {
+  for (int i = 0; i < net->n_layers; i++) {
+    update_layer(&net->layers[i], learning_rate);
   }
 }
 
@@ -54,6 +65,7 @@ void train(network_t *net, float *inputs, float *targets, int n_examples, int ep
     for (int j = 0; j < n_examples; j++) {
       forward_pass(net, &inputs[j * n_in]);
       backward_pass(net, &inputs[j * n_in], &targets[j * n_out]);
+      update(net, learning_rate);
     }
   }
 }

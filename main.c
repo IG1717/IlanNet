@@ -2,6 +2,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 
+static void test(network_t *net, float x0, float x1) {
+  float input[2] = {x0, x1};
+  forward_pass(net, input);
+  printf("%.0f %.0f -> %f\n", x0, x1, net->layers[1].a[0]);
+}
+
 int main(void) {
   srand(42); // Seed random number generator
 
@@ -15,7 +21,12 @@ int main(void) {
 
   float targets[4] = {0, 1, 1, 0};
 
-  train(&net, &inputs, &targets, 4, 10, 1);
+  train(&net, &inputs[0][0], targets, 4, 10000, 0.5);
+
+  test(&net, 0, 0);
+  test(&net, 0, 1);
+  test(&net, 1, 0);
+  test(&net, 1, 1);
 
   free_network(&net);
   return 0;
