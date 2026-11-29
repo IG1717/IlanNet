@@ -36,8 +36,13 @@ void forward_pass(network_t *net, float *input) {
 }
 
 void backward_pass(network_t *net, float *input, float *target) {
-  for (int i = net->n_layers; i > 0; i--) { // Loop backward from the last layer
-    continue;
+  for (int i = net->n_layers - 1; i >= 0; i--) { // Loop backward from the last layer
+    layer_t *curr_layer = &net->layers[i];
+    if (i == net->n_layers - 1) {
+      output_layer_delta(curr_layer, target);
+    } else {
+      hidden_layer_delta(curr_layer, &net->layers[i + 1]);
+    }
   }
 }
 

@@ -1,2 +1,3 @@
 nn
-nn.dSYM/.clang-format
+nn.dSYM/
+.clang-format

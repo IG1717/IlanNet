@@ -35,3 +35,19 @@ void free_layer(layer_t *layer);
  *
  */
 void layer_forward(layer_t *layer, const float *input);
+
+/**
+ * Function to calculate the deltas on the output layer
+ *
+ * \param layer - pointer to the output layer
+ * \param target - target values
+ */
+void output_layer_delta(layer_t *layer, const float *target);
+
+/**
+ * Function to calculate the deltas of a hidden layer
+ *
+ * \param curr_layer - pointer to the current layer
+ * \param next_layer - pointer to the layer after the current layer
+ */
+void hidden_layer_delta(layer_t *curr_layer, const layer_t *next_layer);

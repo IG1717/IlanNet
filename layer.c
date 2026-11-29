@@ -67,10 +67,29 @@ void layer_forward(layer_t *layer, const float *input) {
   for (int i = 0; i < layer->n_out; i++) {
     layer->z[i] = layer->b[i]; // Set each node equal to its bias
     for (int j = 0; j < layer->n_in; j++) {
-      layer->z[i] += input[j] * get_weight(layer, i,
-                                           j); // Multiply each input by corresponding weight
+      // Multiply each input by corresponding weight
+      layer->z[i] += input[j] * get_weight(layer, i, j);
     }
     layer->a[i] = sigmoid(layer->z[i]);
+  }
+}
+
+void output_layer_delta(layer_t *layer, const float *target) {
+  for (int i = 0; i < layer->n_out; i++) {
+    float activation = layer->a[i];                                             // Activation of output node
+    layer->delta[i] = (activation - target[i]) * activation * (1 - activation); // Delta for output node
+  }
+}
+
+void hidden_layer_delta(layer_t *curr_layer, const layer_t *next_layer) {
+  for (int i = 0; i < curr_layer->n_out; i++) {
+    float sum = 0.0f;
+    for (int j = 0; j < next_layer->n_out; j++) {
+      // Delta of next node multiplied by weight of connection
+      sum += get_weight(next_layer, j, i) * next_layer->delta[j];
+    }
+    float activation = curr_layer->a[i];                        // Activation of current node
+    curr_layer->delta[i] = sum * activation * (1 - activation); // Delta of current node
   }
 }
 
