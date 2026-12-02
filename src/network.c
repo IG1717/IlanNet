@@ -1,4 +1,5 @@
 #include "network.h"
+#include <stdio.h>
 #include <stdlib.h>
 
 int build_network(network_t *net, const int *sizes, int n_sizes) {
@@ -66,6 +67,26 @@ void train(network_t *net, float *inputs, float *targets, int n_examples, int ep
       forward_pass(net, &inputs[j * n_in]);
       backward_pass(net, &inputs[j * n_in], &targets[j * n_out]);
       update(net, learning_rate);
+      if ((j + 1) % 10000 == 0) {
+        printf("epoch %d: %d / %d\n", i + 1, j + 1, n_examples);
+        fflush(stdout);
+      }
     }
   }
+}
+
+static int argmax(const float *values, int n) {
+  int best = 0;
+  for (int i = 1; i < n; i++) {
+    if (values[i] > values[best]) {
+      best = i;
+    }
+  }
+  return best;
+}
+
+int predict(network_t *net, const float *input) {
+  forward_pass(net, input);
+  const layer_t *out = &net->layers[net->n_layers - 1]; // Values from last layer
+  return argmax(out->a, out->n_out);
 }

@@ -1,7 +1,7 @@
 CC = gcc
 CFLAGS = -Wall -Wextra -std=c11 -g
-SRCS = main.c layer.c network.c
-HDRS = layer.h network.h
+SRCS = src/main.c src/layer.c src/network.c src/data.c
+HDRS = src/layer.h src/network.h src/data.h
 
 nn: $(SRCS) $(HDRS)
 	$(CC) $(CFLAGS) -o nn $(SRCS) -lm

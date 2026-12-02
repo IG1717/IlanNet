@@ -37,4 +37,10 @@ void free_network(network_t *network);
  */
 void train(network_t *net, float *inputs, float *targets, int n_examples, int epochs, float learning_rate);
 
-void forward_pass(network_t *net, float *input);
+/**
+ * Function to predict a value from a trained network
+ *
+ * \param net - trained network
+ * \param input - input to the network
+ */
+int predict(network_t *net, const float *input);
